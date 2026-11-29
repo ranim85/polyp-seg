@@ -203,3 +203,7 @@ Put the external datasets, unzipped, in `data/brut/`. Each folder name must cont
 ## Disclaimer
 
 This project was built for a university course. The models have not been clinically validated. Do not use them to make any medical decision.
+
+## License
+
+Code released under the [MIT License](LICENSE). Datasets and trained weights are not covered: see the notices in the LICENSE file.
