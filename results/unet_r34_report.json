@@ -1,0 +1,24 @@
+{
+  "run": "unet_r34",
+  "arch": "unet-resnet34",
+  "img_size": 352,
+  "onnx_mb": 97.744333,
+  "opset": 17,
+  "max_abs_logit_diff": 0.00015926361083984375,
+  "mask_agreement_pct": 100.0,
+  "dynamic_batch_ok": true,
+  "speed": {
+    "pytorch_cpu": {
+      "ms": 378.0202596199979,
+      "fps": 2.6453608624184395
+    },
+    "pytorch_gpu": {
+      "ms": 10.654412100002446,
+      "fps": 93.85783003454226
+    },
+    "onnx_cpu": {
+      "ms": 326.6198935000011,
+      "fps": 3.061662868370253
+    }
+  }
+}

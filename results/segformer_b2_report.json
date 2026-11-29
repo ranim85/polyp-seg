@@ -1,0 +1,24 @@
+{
+  "run": "segformer_b2",
+  "arch": "segformer-mit_b2",
+  "img_size": 352,
+  "onnx_mb": 99.357519,
+  "opset": 17,
+  "max_abs_logit_diff": 9.1552734375e-05,
+  "mask_agreement_pct": 100.0,
+  "dynamic_batch_ok": true,
+  "speed": {
+    "pytorch_cpu": {
+      "ms": 611.0689138199996,
+      "fps": 1.6364766352597777
+    },
+    "pytorch_gpu": {
+      "ms": 22.113299560000996,
+      "fps": 45.22165483656818
+    },
+    "onnx_cpu": {
+      "ms": 429.44159434000085,
+      "fps": 2.3286053637558735
+    }
+  }
+}

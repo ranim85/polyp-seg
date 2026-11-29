@@ -1,0 +1,22 @@
+# Données et sorties lourdes
+data/
+onnx/
+outputs/
+runs/
+*.pt
+*.pth
+*.onnx
+*.zip
+*.rar
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.bin/
+
+# Système
+.DS_Store
+Thumbs.db
