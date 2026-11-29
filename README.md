@@ -3,6 +3,23 @@
 Computer Vision project, 3rd year engineering cycle, group 02 ING GL.
 Authors: Ranim Rtimi, Nour Elhouda Louhichi.
 
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA">
+  <img src="https://img.shields.io/badge/ONNX-005CED?style=for-the-badge&logo=onnx&logoColor=white" alt="ONNX">
+  <img src="https://img.shields.io/badge/ONNX%20Runtime-0078D4?style=for-the-badge&logo=onnx&logoColor=white" alt="ONNX Runtime">
+  <img src="https://img.shields.io/badge/Gradio-F97316?style=for-the-badge&logo=gradio&logoColor=white" alt="Gradio">
+  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV">
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy">
+  <img src="https://img.shields.io/badge/Albumentations-CC0000?style=for-the-badge" alt="Albumentations">
+  <img src="https://img.shields.io/badge/segmentation--models--pytorch-6A1B9A?style=for-the-badge" alt="segmentation-models-pytorch">
+  <img src="https://img.shields.io/badge/FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white" alt="FFmpeg">
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter">
+  <img src="https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Google Colab">
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License">
+</p>
+
 > **Research prototype.** This is not a medical device and must not be used for diagnosis or any clinical purpose.
 
 Three segmentation models are trained on Kvasir-SEG, then tested on three external datasets that were never seen during training. An interactive Gradio app segments images and videos, compares all three models side by side, and can run on PyTorch or ONNX Runtime.
@@ -11,8 +28,7 @@ Three segmentation models are trained on Kvasir-SEG, then tested on three extern
 
 ## Demo video
 
-▶️ **[Watch the full application walkthrough](docs/demo/app_demo_small.mp4)**
-
+https://github.com/user-attachments/assets/9d23426b-786d-4ccf-9d87-834a2dbfdb0e
 
 The video shows the three tabs of the app: single-image segmentation, multi-model comparison (with ground truth, Dice and IoU), and video segmentation.
 
@@ -88,14 +104,14 @@ polyp-seg/
 ├── docs/
 │   └── demo/
 │       ├── app_demo.mp4            # full application walkthrough
-│       └── app_demo_thumbnail.png  # thumbnail shown in this README
+│       └── app_demo_small.mp4      # compressed version (embedded above)
 ├── data/                           # (not versioned)
 │   ├── kvasir-seg/{images,masks}/
 │   └── brut/                       # raw external datasets, unzipped
 │       ├── CVC-ClinicDB/
 │       ├── CVC-ColonDB/
 │       └── ETIS-LaribPolypDB/
-└── onnx/                           # generated .onnx files (not versioned)
+└── onnx/                           # created by the ONNX export step (not in the repo)
 ```
 
 ---
