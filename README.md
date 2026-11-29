@@ -11,7 +11,9 @@ Three segmentation models are trained on Kvasir-SEG, then tested on three extern
 
 ## Demo video
 
-▶️ **[Watch the full application walkthrough](docs/demo/app_demo_small.mp4)**
+
+
+https://github.com/user-attachments/assets/9d23426b-786d-4ccf-9d87-834a2dbfdb0e
 
 
 The video shows the three tabs of the app: single-image segmentation, multi-model comparison (with ground truth, Dice and IoU), and video segmentation.
