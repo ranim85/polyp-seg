@@ -97,8 +97,7 @@ polyp-seg/
 │       ├── CVC-ClinicDB/
 │       ├── CVC-ColonDB/
 │       └── ETIS-LaribPolypDB/
-└── onnx/                           # generated .onnx files (not versioned)
-```
+└── onnx/                           # created by the ONNX export step (not in the repo)```
 
 ---
 
