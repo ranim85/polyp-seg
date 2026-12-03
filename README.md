@@ -34,6 +34,23 @@ The video shows the three tabs of the app: single-image segmentation, multi-mode
 
 Full-quality version: [docs/demo/app_demo.mp4](docs/demo/app_demo.mp4)
 
+## Screenshots
+
+**Single-image segmentation:** SegFormer outlines a small round polyp and a large lesion.
+
+![Single-image segmentation](docs/images/app_segmentation.png)
+
+**Multi-model comparison:** the same CVC-ClinicDB image goes through all three models and is scored against the ground truth. At a 0.50 threshold U-Net++ reaches Dice 0.934, while SegFormer adds a false positive near a light reflection (Dice 0.707).
+
+<p align="center">
+  <img src="docs/images/app_comparison.png" width="49%" alt="Multi-model comparison, threshold 0.50">
+  <img src="docs/images/app_comparison_2.png" width="49%" alt="Multi-model comparison on a larger polyp">
+</p>
+
+**Video segmentation:** 569 frames processed with SegFormer at 25.9 FPS end to end.
+
+![Video segmentation](docs/images/app_video.png)
+
 ---
 
 ## Models
@@ -48,24 +65,39 @@ All encoders are pre-trained on ImageNet (via `segmentation-models-pytorch`).
 
 ## Results
 
-Generalisation test on **ETIS-Larib** (196 images, never seen during training), threshold 0.5, Tesla T4 GPU:
+Mean Dice on the four datasets (threshold 0.5, Tesla T4 GPU). Only Kvasir-SEG was used for training; the three other datasets were never seen during training or model selection.
+
+| Model | Kvasir-SEG (test, 100) | CVC-ClinicDB (612) | CVC-ColonDB (380) | ETIS-Larib (196) |
+|---|---|---|---|---|
+| segformer_b2 | 0.900 | **0.864** | **0.766** | **0.738** |
+| unet_r34 | **0.912** | 0.838 | 0.681 | 0.677 |
+| unetpp_r34 | 0.909 | 0.849 | 0.688 | 0.669 |
+
+The three models are on par on Kvasir-SEG. On the external datasets SegFormer leads, and the gap grows as the images differ more from the training set (+0.03 on ClinicDB, +0.08 on ColonDB, +0.06 on ETIS against U-Net). On CVC-ColonDB the 95% confidence intervals of SegFormer (0.739–0.792) and U-Net (0.645–0.717) do not overlap.
+
+Detailed results on **ETIS-Larib**, the hardest dataset:
 
 | Model | Dice (95% CI) | IoU | Sensitivity | Precision | Dice < 0.5 | ms/img | FPS | Params (M) |
 |---|---|---|---|---|---|---|---|---|
-| segformer_b2 | **0.738** (0.695–0.776) | **0.649** | **0.841** | 0.693 | **15.3 %** | 17.2 | 58 | 24.7 |
-| unet_r34 | 0.677 (0.628–0.726) | 0.608 | 0.726 | **0.810** | 24.5 % | **10.9** | **92** | 24.4 |
-| unetpp_r34 | 0.669 (0.618–0.716) | 0.590 | 0.747 | 0.757 | 24.5 % | 20.9 | 48 | 26.1 |
+| segformer_b2 | **0.738** (0.695–0.776) | **0.649** | **0.841** | 0.693 | **15.3 %** | 16.1 | 62 | 24.7 |
+| unet_r34 | 0.677 (0.628–0.726) | 0.608 | 0.726 | **0.810** | 24.5 % | **10.3** | **97** | 24.4 |
+| unetpp_r34 | 0.669 (0.618–0.716) | 0.590 | 0.747 | 0.757 | 24.5 % | 20.1 | 50 | 26.1 |
 
-The full tables for Kvasir-SEG (test split), CVC-ClinicDB, CVC-ColonDB and ETIS-Larib are in [`results/`](results/).
+The full tables (IoU, sensitivity, precision, latency) for every dataset are in [`results/`](results/).
 
-**Main takeaway:** SegFormer gives the best accuracy and generalisation. U-Net is the fastest model with the highest precision.
+**Main takeaway:** SegFormer gives the best generalisation and the highest sensitivity. U-Net is the fastest model with the highest precision.
 
 ### ONNX export
 
-Each ONNX export is checked against PyTorch. The largest logit difference is about 1e-4, and the masks match 100 % on the validation images. The model alone, batch 1, 352 × 352:
+All three models are exported to ONNX and checked against PyTorch: the largest logit difference is about 1e-4 and the masks match 100 % on the validation images. Model alone, batch 1, 352 × 352:
 
 | Model | PyTorch CPU | PyTorch GPU (T4) | ONNX CPU |
 |---|---|---|---|
+| segformer_b2 | 470 ms | 16.0 ms | 354 ms |
+| unet_r34 | 376 ms | 9.8 ms | 281 ms |
+| unetpp_r34 | 924 ms | 18.1 ms | 676 ms |
+
+---|---|---|---|
 | segformer_b2 | 509 ms | 22 ms | 390 ms |
 | unet_r34 | 445 ms | 10.5 ms | 324 ms |
 
@@ -102,9 +134,14 @@ polyp-seg/
 ├── splits/                         # train.txt / val.txt / test.txt
 ├── results/                        # evaluation tables
 ├── docs/
-│   └── demo/
-│       ├── app_demo.mp4            # full application walkthrough
-│       └── app_demo_small.mp4      # compressed version (embedded above)
+│   ├── demo/
+│   │   ├── app_demo.mp4            # full application walkthrough
+│   │   └── app_demo_small.mp4      # compressed version (embedded above)
+│   └── images/                     # screenshots shown in this README
+│       ├── app_segmentation.png
+│       ├── app_comparison.png
+│       ├── app_comparison_2.png
+│       └── app_video.png
 ├── data/                           # (not versioned)
 │   ├── kvasir-seg/{images,masks}/
 │   └── brut/                       # raw external datasets, unzipped
